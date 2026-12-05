@@ -1,30 +1,31 @@
 {
  "version": "2.2.4",
- "songName": "Despacito",
- "artist": "BF_AliBerk_BF",
- "charter": "Prism Crew",
+ "songName": "Defeat (GF Mix)",
+ "artist": "Rareblin",
+ "charter": "BFAli",
  "offsets": { },
  "playData": {
   "difficulties": [
-   "spam"
+   "brutal"
   ],
   "characters": {
    "player": "bf",
-   "girlfriend": "gf",
-   "opponent": ""
+   "opponent": "gf"
   },
   "stage": "mainStage",
   "noteStyle": "funkin",
   "ratings": {
-   "spam": 20
-  }
+   "brutal": 9
+  },
+  "album": "volume1",
+  "stickerPack": "default"
  },
  "generatedBy": "Friday Night Funkin' - v0.8.6",
  "timeChanges": [
   {
    "t": 0,
    "b": 0,
-   "bpm": 89,
+   "bpm": 200,
    "bt": [4, 4, 4, 4]
   }
  ]

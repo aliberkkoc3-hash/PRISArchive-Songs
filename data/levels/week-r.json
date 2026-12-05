@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "name": "2023: REWIND",
+  "titleAsset": "storymenu/titles/weekr",
+  "props": [],
+  "background": "#FFD166",
+  "songs": ["defeat-gf-mix"],
+  "visible": false
+}

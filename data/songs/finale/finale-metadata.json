@@ -18,9 +18,10 @@
   "ratings": {
    "auto": 7
   },
+  "album": "va_vol1e",
   "previewEnd": 0.2
  },
- "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "generatedBy": "VA Engine - 0.0.1a",
  "timeChanges": [
   {
    "t": 0,

@@ -1,0 +1,180 @@
+package backend;
+
+import funkin.modding.module.Module;
+import funkin.ui.freeplay.FreeplayState;
+import funkin.play.PlayState;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import openfl.filters.ShaderFilter;
+import flixel.addons.display.FlxRuntimeShader;
+import openfl.utils.Assets;
+import haxe.ds.StringMap;
+import StringTools;
+import Math;
+
+class PrisAShaderLoader extends Module {
+    public static var activeShaders:StringMap<FlxRuntimeShader> = new StringMap();
+    
+    var fpShader:FlxRuntimeShader;
+    var fpFilter:ShaderFilter;
+    var bgShader:FlxRuntimeShader;
+    var defeatText:FlxText;
+    
+    var timer:Float = 0;
+    var isDefeatSelected:Bool = false;
+    var stageShaderApplied:Bool = false;
+
+    public function new() {
+        super("PrisAShaderLoader");
+    }
+
+    public static function loadShader(shaderName:String):FlxRuntimeShader {
+        if (activeShaders.exists(shaderName)) {
+            return activeShaders.get(shaderName);
+        }
+
+        var pathsToTry = [
+            "shaders/" + shaderName + ".frag",
+            "assets/shaders/" + shaderName + ".frag",
+            Paths.frag(shaderName)
+        ];
+
+        for (p in pathsToTry) {
+            if (p != null && Assets.exists(p)) {
+                var code = Assets.getText(p);
+                if (code != null && StringTools.trim(code) != "") {
+                    var shd = new FlxRuntimeShader(code);
+                    activeShaders.set(shaderName, shd);
+                    return shd;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    override function onCreate(event) {
+        super.onCreate(event);
+
+        fpShader = loadShader("freeplayGlitch");
+        if (fpShader != null) {
+            fpShader.setFloat("uTime", 0.0);
+            fpFilter = new ShaderFilter(fpShader);
+        }
+
+        bgShader = loadShader("defeatShader");
+        if (bgShader != null) {
+            bgShader.setFloat("uTime", 0.0);
+        }
+    }
+
+    override function onUpdate(event) {
+        super.onUpdate(event);
+        timer += event.elapsed;
+
+        // 1. ŞARKI İÇİ (PlayState): Ateşli Shader Arka Plan + Dev DEFEAT Yazısı
+        if (PlayState.instance != null && PlayState.instance.currentSong != null) {
+            var curSongId = PlayState.instance.currentSong.id.toLowerCase();
+            if (StringTools.contains(curSongId, "defeat")) {
+                if (!stageShaderApplied && PlayState.instance.currentStage != null) {
+                    stageShaderApplied = true;
+
+                    var bf = PlayState.instance.currentStage.getBoyfriend();
+                    var dad = PlayState.instance.currentStage.getDad();
+                    var gf = PlayState.instance.currentStage.getGirlfriend();
+
+                    for (prop in PlayState.instance.currentStage.members) {
+                        if (prop != null && prop != bf && prop != dad && prop != gf) {
+                            prop.visible = false;
+                        }
+                    }
+
+                    // Katman 0: Hareketli ateş ve kıvılcım shader arka planı
+                    var bgCanvas = new FlxSprite(0, 0).makeGraphic(FlxG.width, FlxG.height, 0xFFFFFFFF);
+                    bgCanvas.scrollFactor.set(0, 0);
+                    if (bgShader != null) {
+                        bgCanvas.shader = bgShader;
+                    }
+                    PlayState.instance.currentStage.insert(0, bgCanvas);
+
+                    // Katman 1: Karakterlerin arkasında duran devasa DEFEAT yazısı
+                    defeatText = new FlxText(0, 110, FlxG.width, "DEFEAT", 145);
+                    defeatText.setFormat(Paths.font("vcr.ttf"), 145, 0xFFFF1A1A, "center", FlxTextBorderStyle.OUTLINE, 0xFF1A0000);
+                    defeatText.borderSize = 8;
+                    defeatText.scrollFactor.set(0, 0);
+                    defeatText.alpha = 0.72;
+                    PlayState.instance.currentStage.insert(1, defeatText);
+                }
+
+                if (bgShader != null) {
+                    bgShader.setFloat("uTime", timer);
+                }
+
+                // DEFEAT yazısına hafif nabız atışı ve havada süzülme animasyonu
+                if (defeatText != null) {
+                    var pulse = 1.0 + 0.03 * Math.sin(timer * 6.5);
+                    defeatText.scale.set(pulse, pulse);
+                    defeatText.y = 110 + Math.sin(timer * 2.5) * 8;
+                }
+
+                if (isDefeatSelected) clearShaders();
+                return;
+            }
+        } else {
+            stageShaderApplied = false;
+            defeatText = null;
+        }
+
+        // 2. FREEPLAY MENÜSÜ: freeplayGlitch.frag
+        if (fpShader == null || fpFilter == null) return;
+
+        var fp:FreeplayState = null;
+        if (Std.isOfType(FlxG.state, FreeplayState)) {
+            fp = cast FlxG.state;
+        } else if (FlxG.state.subState != null && Std.isOfType(FlxG.state.subState, FreeplayState)) {
+            fp = cast FlxG.state.subState;
+        }
+
+        if (fp != null) {
+            var matched:Bool = false;
+
+            if (fp.grpCapsules != null && fp.curSelected >= 0 && fp.curSelected < fp.grpCapsules.length) {
+                var capsule = fp.grpCapsules.members[fp.curSelected];
+                if (capsule != null) {
+                    var d = capsule.freeplayData;
+                    if (d != null) {
+                        var idStr = (d.data != null && d.data.id != null) ? d.data.id : "";
+                        var nameStr = (d.data != null && d.data.songName != null) ? d.data.songName : "";
+                        if (StringTools.contains(idStr.toLowerCase(), "defeat") || StringTools.contains(nameStr.toLowerCase(), "defeat")) {
+                            matched = true;
+                        }
+                    }
+                    if (!matched && capsule.songText != null && capsule.songText.text != null) {
+                        if (StringTools.contains(capsule.songText.text.toLowerCase(), "defeat")) {
+                            matched = true;
+                        }
+                    }
+                }
+            }
+
+            if (matched) {
+                if (!isDefeatSelected) {
+                    isDefeatSelected = true;
+                    FlxG.game.setFilters([fpFilter]);
+                }
+                fpShader.setFloat("uTime", timer);
+            } else if (isDefeatSelected) {
+                clearShaders();
+            }
+        } else if (isDefeatSelected) {
+            clearShaders();
+        }
+    }
+
+    function clearShaders() {
+        isDefeatSelected = false;
+        FlxG.game.setFilters([]);
+    }
+}

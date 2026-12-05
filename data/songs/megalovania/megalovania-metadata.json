@@ -1,8 +1,8 @@
 {
  "version": "2.2.4",
  "songName": "Megalovania",
- "artist": "BF_AliBerk_BF",
- "charter": "Prism Crew",
+ "artist": "Toby Fox",
+ "charter": "Prism Crew & BFAli",
  "offsets": { },
  "playData": {
   "difficulties": [
@@ -10,20 +10,25 @@
   ],
   "characters": {
    "player": "bf",
-   "girlfriend": "gf"
+   "girlfriend": "gf",
+   "opponent": "none",
+   "opponentVocals": [],
+   "playerVocals": []
   },
   "stage": "mainStage",
   "noteStyle": "funkin",
   "ratings": {
-   "auto": 20
-  }
+   "auto": 10
+  },
+  "album": "va_vol1e",
+  "previewEnd": 0.047835195278236
  },
- "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "generatedBy": "VA Engine - 0.0.1a",
  "timeChanges": [
   {
    "t": 0,
    "b": 0,
-   "bpm": 136,
+   "bpm": 137,
    "bt": [4, 4, 4, 4]
   }
  ]
