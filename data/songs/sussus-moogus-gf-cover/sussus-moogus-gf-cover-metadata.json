@@ -1,0 +1,33 @@
+{
+ "version": "2.2.4",
+ "songName": "Sussus Moogus (GF Cover)",
+ "artist": "EthanTheDoodler (GF Cover by BFAli)",
+ "charter": "BFAli",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "imp"
+  ],
+  "characters": {
+   "player": "bf",
+   "opponent": "gf"
+  },
+  "stage": "mainStage",
+  "noteStyle": "funkin",
+  "ratings": {
+   "imp": 5
+  },
+  "album": "volume1",
+  "previewStart": 0.0689655172413793,
+  "previewEnd": 0.206896551724138
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 150,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

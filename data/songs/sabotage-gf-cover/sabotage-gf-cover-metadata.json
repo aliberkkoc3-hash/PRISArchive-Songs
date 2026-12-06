@@ -1,0 +1,30 @@
+{
+ "version": "2.2.4",
+ "songName": "Sabotage (GF Cover)",
+ "artist": "EthanTheDoodler (GF Mix by BFAli)",
+ "charter": "BFAli",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "imp"
+  ],
+  "characters": {
+   "player": "bf",
+   "opponent": "gf"
+  },
+  "stage": "mainStage",
+  "noteStyle": "funkin",
+  "ratings": {
+   "imp": 6
+  }
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 170,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

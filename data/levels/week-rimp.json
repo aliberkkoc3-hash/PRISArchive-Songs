@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "name": "Red Imposter",
+  "titleAsset": "storymenu/titles/weekrimp",
+  "props": [],
+  "background": "#FFF000",
+  "songs": [
+    "sussus-moogus-gf-cover",
+    "sabotage-gf-cover",
+    "meltdown-gf-cover"
+  ],
+  "visible": true
+}

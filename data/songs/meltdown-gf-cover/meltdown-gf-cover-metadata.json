@@ -1,0 +1,32 @@
+{
+ "version": "2.2.4",
+ "songName": "Meltdown (GF Cover)",
+ "artist": "Rareblin",
+ "charter": "BFAli",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "imp"
+  ],
+  "characters": {
+   "player": "bf",
+   "opponent": "gf"
+  },
+  "stage": "mainStage",
+  "noteStyle": "funkin",
+  "ratings": {
+   "imp": 9
+  },
+  "album": "volume1",
+  "stickerPack": "default"
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.6",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 120,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}
